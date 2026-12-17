@@ -109,6 +109,20 @@ Create proxy server that would have controlling/observing panel for anonymizied 
 ### Result
 This was totally different story than the initial try with v1 with Spec-Kit. IT might be I did not use the Spec-Kit as it should be, or it was due that process was developed for different model class. It is hard to say, but the common Spec-Driven development used to work quite OK with older models and Zecsite or Infochat projects might be good examples of that. But with newer and stronger models, it become painful and every ticket was failing on need of having of more deferrals. Multiple reworked flow to try to fit to newer models helped only sort term falling into the same trap again. However looping with Goals on smaller slices worked pretty well and it led to getting the project to released shape in matter of days, while the older approach struggled over 5-6 months.
 
+## [Pi Clock](https://github.com/zcat-app/pi-clock)
+Simple idea for old Raspberry PI3 and cheap Chineese touch display from Temu to create info screen for home. It should show current time and date, and highlight public holidays and show the name day. Then it aggregates current weather and weather forecast foc configured place (via config file with GPS coords). It should also fetch public transport data from golemio (Czech provider) and show the earliest departures from selected stations or stops. Lastly it can track health of services you provide endpoints to. ANd of course there is setting screen to select theme, language and void for reading the info.
+
+### Goal: 
+Create simple info board with date time info, weather forecast, public transport departures and service monitor (whatever service you run on your local network) that shows recent info and can even read the info on demand.
+
+### Tools: 
+- Pyhon, Pipier TTS 
+- Opencode GLM-5.3 (initial draft), Codex - Sol-6.2, Astra 6.3 (rewrite and optimization)
+
+### Result
+It works. Initial implementation form GLM was kinda house of cards that even faked results with stubs. Sol-6.2 then managed to rewrite and patch most of the silent failures. But at the end when Astra took over it could be considered as redesign and optimization hurricane. It optimized power consumpltion, render time and the voice generating quite heavily. ALl versions were usable, GLM provided implementation with bugs and even missing screens, Sol fixed the most of the gaps, while Astra optimized to the final shape (30C less heat, 90% less CPU usage etc etc).
+
+
 # Failures:
 ## [Stargate-v1](https://github.com/zcat-app/stargate)
 Stargate was idea of 3 module project that would create proxy for possible anonymous browsing. The idea was to have configurable proxy that could be used via browser (Mullvad) extension that would let you browse website in anonymous way. The anonymization was intended 
